@@ -121,10 +121,11 @@ function mod_clubs_make_clubstats_new() {
 /**
  * check if there are active clubs with no members
  *
- * For each candidate, skip nuLiga HTTP when nuliga_clubs already has the ZPS
- * (LEFT JOIN in the query); otherwise verify on nuLiga (individual ZPS lookup).
- * When the club is gone from nuLiga, set contacts.end_date from the last memberstats
- * snapshot month and report the result in the admin mail.
+ * For each candidate, open the nuLiga club profile when a club id is known.
+ * An exit date on that page is stored as contacts.end_date. A profile without
+ * that line means the club is still active. With no id, or when the profile
+ * cannot be read, look the ZPS up on nuLiga. When the club is gone, set
+ * contacts.end_date from the last memberstats snapshot month.
  *
  */
 function mod_clubs_make_clubstats_deleted() {
@@ -162,10 +163,21 @@ function mod_clubs_make_clubstats_deleted() {
  */
 function mod_clubs_make_clubstats_deleted_club($club) {
 	$line = ['code' => $club['code'], 'club' => $club['club']];
+	$contact = mod_clubs_make_clubstats_contact_by_zps($club['code']);
+	if ($contact)
+		$line['contact'] = $contact['contact'];
 
-	if (!empty($club['nuliga_club_id'])) {
-		$line['still_on_nuliga'] = true;
-		return $line;
+	$nuliga_club_id = (int) ($club['nuliga_club_id'] ?? 0);
+	if (!$nuliga_club_id)
+		$nuliga_club_id = mf_ratings_nuliga_club_id($club['code']);
+	if ($nuliga_club_id) {
+		$profile = mf_ratings_nuliga_fetch_club_profile($nuliga_club_id);
+		if ($profile) {
+			if (!empty($profile['exit_date']))
+				return mod_clubs_make_clubstats_close_line($line, $contact, $profile['exit_date']);
+			$line['still_on_nuliga'] = true;
+			return $line;
+		}
 	}
 
 	$zps = mf_ratings_zps_normalize($club['code']);
@@ -174,26 +186,36 @@ function mod_clubs_make_clubstats_deleted_club($club) {
 		return $line;
 	}
 
-	$contact = mod_clubs_make_clubstats_contact_by_zps($club['code']);
+	$end_date = null;
+	$last_snapshot = mod_clubs_make_clubstats_last_memberstats_snapshot($club['code']);
+	if ($last_snapshot)
+		$end_date = substr($last_snapshot, 0, 7).'-00';
+	return mod_clubs_make_clubstats_close_line($line, $contact, $end_date);
+}
+
+/**
+ * record the close result for one dissolved-club candidate
+ *
+ * @param array $line mail row
+ * @param array|null $contact contact_id, contact, end_date
+ * @param string|null $end_date YYYY-MM-DD or YYYY-MM-00
+ * @return array mail row
+ */
+function mod_clubs_make_clubstats_close_line($line, $contact, $end_date) {
 	if (!$contact) {
 		$line['no_contact'] = true;
 		return $line;
 	}
-	$line['contact'] = $contact['contact'];
-
 	if ($contact['end_date']) {
 		$line['already_closed'] = true;
 		$line['end_date'] = $contact['end_date'];
 		return $line;
 	}
-
-	$last_snapshot = mod_clubs_make_clubstats_last_memberstats_snapshot($club['code']);
-	if (!$last_snapshot) {
+	if (!$end_date) {
 		$line['no_memberstats'] = true;
 		return $line;
 	}
 
-	$end_date = substr($last_snapshot, 0, 7).'-00';
 	zzform_update('contacts', [
 		'contact_id' => $contact['contact_id'],
 		'end_date' => $end_date,
