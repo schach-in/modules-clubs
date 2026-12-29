@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Zugzwang Project -- zzform\n"
-"POT-Creation-Date: 2026-07-27 09:10+0000\n"
+"POT-Creation-Date: 2026-12-29 08:25+0000\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Gustaf Mossakowski <gustaf@koenige.org>\n"
 "Language-Team: \n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.9\n"
+"X-Generator: Poedit 3.10\n"
 
 #: clubs/functions.inc.php:152
 msgid "Invalid latitude %s: must be between -90 and 90."
@@ -37,15 +37,15 @@ msgid_plural "Venues"
 msgstr[0] "Spielort"
 msgstr[1] "Spielorte"
 
-#: templates/clubs.template.txt:166
+#: templates/clubs.template.txt:167
 msgid "Minimum members"
 msgstr "Min. Mitglieder"
 
-#: templates/clubs.template.txt:167
+#: templates/clubs.template.txt:168
 msgid "Minimum U25 members"
 msgstr "Min. Mitglieder U25"
 
-#: templates/clubs.template.txt:168
+#: templates/clubs.template.txt:169
 msgid "Minimum female members"
 msgstr "Min. Mitglieder weiblich"
 
@@ -81,27 +81,27 @@ msgstr "Fehlende Daten für %s"
 msgid "Total no. of records without this data: %s"
 msgstr "Gesamtzahl der Einträge ohne diese Daten: %s"
 
-#: zzbrick_forms/club-edit.php:42
+#: zzbrick_forms/club-edit.php:47
 msgid "Name"
 msgstr "Name"
 
-#: zzbrick_forms/club-edit.php:46
+#: zzbrick_forms/club-edit.php:51
 msgid "Type"
 msgstr "Typ"
 
-#: zzbrick_forms/club-edit.php:54
+#: zzbrick_forms/club-edit.php:59
 msgid "A little about your club (optional)"
 msgstr "Ein paar Informationen zum Verein (optional)"
 
-#: zzbrick_forms/club-edit.php:59
+#: zzbrick_forms/club-edit.php:64
 msgid "Founding or similar"
 msgstr "Gründung o.ä."
 
-#: zzbrick_forms/club-edit.php:62
+#: zzbrick_forms/club-edit.php:67
 msgid "If known: Date or year of founding"
 msgstr "Falls bekannt: Datum oder Jahr der Gründung"
 
-#: zzbrick_forms/club-edit.php:68 zzbrick_forms/school-add.php:65
+#: zzbrick_forms/club-edit.php:73 zzbrick_forms/school-add.php:65
 msgid "State"
 msgstr "Bundesland"
 
@@ -114,7 +114,7 @@ msgid "Sequence"
 msgstr "Reihenfolge"
 
 #: zzbrick_forms/place-delete.php:45 zzbrick_forms/place-edit.php:55
-#: zzbrick_tables/wochentermine.php:87
+#: zzbrick_tables/wochentermine.php:90
 msgid "Venue"
 msgstr "Spielort"
 
@@ -189,109 +189,109 @@ msgstr "Woche"
 msgid "Week of the month"
 msgstr "Woche im Monats"
 
-#: zzbrick_tables/wochentermine.php:43
+#: zzbrick_tables/wochentermine.php:44
 msgid "1st"
 msgstr "1."
 
-#: zzbrick_tables/wochentermine.php:43
+#: zzbrick_tables/wochentermine.php:44
 msgid "2nd"
 msgstr "2."
 
-#: zzbrick_tables/wochentermine.php:43
+#: zzbrick_tables/wochentermine.php:44
 msgid "3rd"
 msgstr "3."
 
-#: zzbrick_tables/wochentermine.php:43
+#: zzbrick_tables/wochentermine.php:44
 msgid "4th"
 msgstr "4."
 
-#: zzbrick_tables/wochentermine.php:43
+#: zzbrick_tables/wochentermine.php:45
 msgid "5th"
 msgstr "5."
 
-#: zzbrick_tables/wochentermine.php:43
+#: zzbrick_tables/wochentermine.php:45
 msgid "last (4th oder 5th)"
 msgstr "letzter (4. oder 5.)"
 
-#: zzbrick_tables/wochentermine.php:44
+#: zzbrick_tables/wochentermine.php:47
 msgid "for appointments such as the first Thursday of the month"
 msgstr "für Termine wie z.&nbsp;B. 1. Donnerstag im Monat"
 
-#: zzbrick_tables/wochentermine.php:46
+#: zzbrick_tables/wochentermine.php:49
 msgid "Weekday"
 msgstr "Wochentag"
 
-#: zzbrick_tables/wochentermine.php:51
+#: zzbrick_tables/wochentermine.php:54
 msgctxt "weekdays"
 msgid "Monday"
 msgstr ""
 
-#: zzbrick_tables/wochentermine.php:52
+#: zzbrick_tables/wochentermine.php:55
 msgctxt "weekdays"
 msgid "Tuesday"
 msgstr ""
 
-#: zzbrick_tables/wochentermine.php:53
+#: zzbrick_tables/wochentermine.php:56
 msgctxt "weekdays"
 msgid "Wednesday"
 msgstr ""
 
-#: zzbrick_tables/wochentermine.php:54
+#: zzbrick_tables/wochentermine.php:57
 msgctxt "weekdays"
 msgid "Thursday"
 msgstr ""
 
-#: zzbrick_tables/wochentermine.php:55
+#: zzbrick_tables/wochentermine.php:58
 msgctxt "weekdays"
 msgid "Friday"
 msgstr ""
 
-#: zzbrick_tables/wochentermine.php:56
+#: zzbrick_tables/wochentermine.php:59
 msgctxt "weekdays"
 msgid "Saturday"
 msgstr ""
 
-#: zzbrick_tables/wochentermine.php:57
+#: zzbrick_tables/wochentermine.php:60
 msgctxt "weekdays"
 msgid "Sunday"
 msgstr ""
 
-#: zzbrick_tables/wochentermine.php:60
+#: zzbrick_tables/wochentermine.php:63
 msgid "Begin"
 msgstr "Beginn"
 
-#: zzbrick_tables/wochentermine.php:66
+#: zzbrick_tables/wochentermine.php:69
 msgid "End"
 msgstr "Ende"
 
-#: zzbrick_tables/wochentermine.php:72
+#: zzbrick_tables/wochentermine.php:75
 msgid "Category"
 msgstr "Kategorie"
 
-#: zzbrick_tables/wochentermine.php:82
+#: zzbrick_tables/wochentermine.php:85
 msgid "Description"
 msgstr "Beschreibung"
 
-#: zzbrick_tables/wochentermine.php:98
+#: zzbrick_tables/wochentermine.php:101
 msgid "Only specify if the venue differs from the usual club venue."
 msgstr "Nur angeben, falls Spielort vom normalen Vereinslokal abweicht"
 
-#: zzbrick_tables/wochentermine.php:100
+#: zzbrick_tables/wochentermine.php:103
 msgid "Published?"
 msgstr "Öffentlich?"
 
-#: zzbrick_tables/wochentermine.php:104
+#: zzbrick_tables/wochentermine.php:107
 msgid "no"
 msgstr "nein"
 
-#: zzbrick_tables/wochentermine.php:104
+#: zzbrick_tables/wochentermine.php:107
 msgid "yes"
 msgstr "ja"
 
-#: zzbrick_tables/wochentermine.php:107
+#: zzbrick_tables/wochentermine.php:110
 msgid "Published:"
 msgstr "Veröffentlicht:"
 
-#: zzbrick_tables/wochentermine.php:111
+#: zzbrick_tables/wochentermine.php:114
 msgid "Last update"
 msgstr "Stand"

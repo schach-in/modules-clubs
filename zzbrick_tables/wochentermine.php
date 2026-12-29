@@ -40,7 +40,10 @@ $zz['fields'][9]['title'] = 'Week of the month';
 $zz['fields'][9]['field_name'] = 'woche_im_monat';
 $zz['fields'][9]['type'] = 'select';
 $zz['fields'][9]['enum'] = ['1', '2', '3', '4', '5', 'letzte'];
-$zz['fields'][9]['enum_title'] = ['1st', '2nd', '3rd', '4th', '5th', 'last (4th oder 5th)'];
+$zz['fields'][9]['enum_title'] = [
+	wrap_text('1st'), wrap_text('2nd'), wrap_text('3rd'), wrap_text('4th'),
+	wrap_text('5th'), wrap_text('last (4th oder 5th)')
+];
 $zz['fields'][9]['explanation'] = 'for appointments such as the first Thursday of the month';
 
 $zz['fields'][3]['title'] = 'Weekday';
